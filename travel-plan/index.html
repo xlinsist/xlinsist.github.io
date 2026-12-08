@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f6ef" />
+    <title>啊哈，啊哈，我们去哪里吖</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="compass" aria-hidden="true">✥</span> 春节旅行手记</div>
+      <span class="season">2027 春节</span>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="trip"><i></i> 广深港出发　/　双人自由行</div>
+          <h1>啊哈，啊哈，<br /><em>我们去哪里吖</em></h1>
+          <p>去雪地里等一场极光，还是飞去南半球看海？<br />转动地球，看看我们可以一起去的地方。</p>
+        </div>
+        <div class="map" id="map">
+          <div class="north" aria-hidden="true">N<br />↑</div>
+          <div id="globe"></div>
+          <div id="pins"></div>
+          <span class="hint" id="hint">↔　拖动旋转 · 点选地点</span
+          ><button class="reset" id="reset" aria-label="恢复地球初始视角" title="恢复初始视角">
+            ⟲
+          </button>
+        </div>
+      </section>
+      <section class="choices">
+        <h2>挑一种旅行体验</h2>
+        <div id="groups"></div>
+        <div id="places" hidden></div>
+      </section>
+    </main>
+    <footer><span>春节旅行手记</span><button id="creditsButton">影像来源</button></footer>
+    <dialog id="detail">
+      <article>
+        <button class="close" aria-label="关闭详情">×</button>
+        <div id="content"></div>
+      </article>
+    </dialog>
+    <dialog id="credits">
+      <article>
+        <button class="close" aria-label="关闭来源">×</button>
+        <h2>影像来源</h2>
+        <div id="sources"></div>
+      </article>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

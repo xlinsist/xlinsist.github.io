@@ -14,7 +14,6 @@ export const groups = [
     view: [47, 89],
   },
 ];
-const defaultNote = '我想对你说，略略略略略';
 export const destinations = [
   {
     id: 'tromso',
@@ -30,7 +29,7 @@ export const destinations = [
     factor: '能否看到极光取决于云量和太阳活动，多留几个晚上更从容。',
 
 
-    note: defaultNote,
+    note: '去北欧的话挪威很有代表性，峡湾风景层次丰富，可以走“挪威缩影”这条短线',
   },
   {
     id: 'iceland',
@@ -46,7 +45,7 @@ export const destinations = [
     factor: '冬季日照和路况限制每天能走的距离，建议集中游览南岸。',
 
 
-    note: defaultNote,
+    note: '冰岛好大好大，精华在环岛但要玩两周那种。我们估计没那么多天假去，不过我也放上来给你看看',
   },
   {
     id: 'lapland',
@@ -62,7 +61,7 @@ export const destinations = [
     factor: '玻璃屋会明显推高住宿开销，可以单独考虑住一晚。',
 
 
-    note: defaultNote,
+    note: '主打童话般体验，说是适合情侣玩哈哈。有圣诞老人村+玻璃屋+驯鹿雪橇',
   },
   {
     id: 'baikal',
@@ -78,7 +77,7 @@ export const destinations = [
     factor: '蓝冰景观通常在二月中旬至三月下旬更好。春节出行要核对冰况和开放路线。',
 
 
-    note: defaultNote,
+    note: '俄罗斯可以考虑呢，免签。此外去这我还想去符拉迪沃斯托克，听说那个城市离莫斯科很远所以很特别，像广州也离北京很远那样',
   },
   {
     id: 'moscow',
@@ -94,7 +93,7 @@ export const destinations = [
     factor: '订票前确认当前旅行提醒、入境要求、支付方式和保险保障。',
 
 
-    note: defaultNote,
+    note: '看到封面那个教堂想起你在哈尔滨拍的那个头像照片',
   },
   {
     id: 'gold-coast',
@@ -110,7 +109,7 @@ export const destinations = [
     factor: '要给布里斯班机场到海岸的地面交通留出时间。',
 
 
-    note: defaultNote,
+    note: '我爸爸之前接的那个澳洲亲戚好像就在布里斯班，我之前那个澳洲留学哥说那里应该是澳洲最宜居，所以适合度假',
   },
   {
     id: 'sydney',
@@ -126,7 +125,7 @@ export const destinations = [
     factor: '直飞或转机的抵离时间会影响第一天和最后一天能玩多久。',
 
 
-    note: defaultNote,
+    note: '去悉尼就是去英语国家citywalk呢',
   },
   {
     id: 'north-island',
@@ -142,7 +141,7 @@ export const destinations = [
     factor: '自驾距离会占用假期，集中游览北岛更从容。',
 
 
-    note: defaultNote,
+    note: '需要停留时间10天那种长点的',
   },
   {
     id: 'hokkaido',
@@ -158,7 +157,7 @@ export const destinations = [
     factor: '冬季降雪会影响铁路班次，返程前一晚住回交通方便的地方。',
 
 
-    note: defaultNote,
+    note: '我也没想优先去日本，不过也是看雪的，就一起列在这里咯',
   },
   {
     id: 'gangwon',
@@ -173,7 +172,7 @@ export const destinations = [
 
     factor: '冬季山间公交班次较少，出门前确认末班车与步道开放情况。',
 
-    note: defaultNote,
+    note: '去这里的话就是我带你去了哈哈哈',
   },
   {
     id: 'almaty',
@@ -189,7 +188,7 @@ export const destinations = [
     factor: '观光缆车运行受风雪影响，行程里留一个可调换的市区日。',
 
 
-    note: defaultNote,
+    note: '去中亚我觉得也值得考虑呢',
   },
   {
     id: 'alps',
@@ -204,6 +203,6 @@ export const destinations = [
 
     factor: '山地铁路和上山项目费用较高，云层也会影响观景。',
 
-    note: defaultNote,
+    note: '去欧洲玩的经典地方咯，对我们假期来说可能有点远了，签证也繁琐些，不过也放上来给你看看',
   },
 ];

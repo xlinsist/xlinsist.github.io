@@ -1,0 +1,3 @@
+地图与照片来源球体使用 travel-plan 的本地 Three.js 与地球贴图。湖岸轮廓来自 Natural Earth (https://www.naturalearthdata.com/)。线路为停靠点间的行程示意。
+合波角、萨满岩、奥戈伊岛、冰挂与冬季接驳照片来自 Travel to Baikal 图集 (https://github.com/Alona-Bulatkina/travel-to-baikal/tree/master/images/desktop)，原项目附 MIT 许可。部分岬角照片摄于无冰季，用于辨认地貌。
+城市照片来自 Wikimedia Commons：基洛夫广场 · Josef Künzli (https://commons.wikimedia.org/wiki/File:Kirov_square_-_panoramio.jpg)，130 街区 · VSerebrenikov (https://commons.wikimedia.org/wiki/File:3th_July_12.jpg)。湖冰照片沿用原站的 贝加尔湖冰纹照片 (https://github.com/mariabwhite/newgeneration-english/commit/8ae355477a0fd444ac394b8f007d71524eb6d9ef)。

@@ -46,7 +46,7 @@ function renderItinerary(destination) {
 }
 function openPlace(d) {
   $('#content').innerHTML =
-    `<img class="cover" alt="${escape(photos[d.id].caption)}" src="./assets/${d.id}.webp"><div class="body"><small>${d.country} · ${d.theme}</small><h2 id="placeTitle">${d.name}</h2><p>${d.intro}</p><ul>${d.activities.map((a) => '<li>' + a + '</li>').join('')}</ul>${d.note.trim() ? '<p class="note">' + escape(d.note) + '</p>' : ''}${renderItinerary(d)}</div>`;
+    `<img class="cover" alt="${escape(photos[d.id].caption)}" src="./assets/${d.id}.webp"><div class="body"><small>${d.country} · ${d.theme}</small><h2 id="placeTitle">${d.name}</h2><p>${d.intro}</p>${d.id === 'baikal' ? '<p><a href="./baikal/">查看广州出发的贝加尔湖七日攻略 →</a></p>' : ''}<ul>${d.activities.map((a) => '<li>' + a + '</li>').join('')}</ul>${d.note.trim() ? '<p class="note">' + escape(d.note) + '</p>' : ''}${renderItinerary(d)}</div>`;
   detail.setAttribute('aria-labelledby', 'placeTitle');
   detail.showModal();
   detail.scrollTop = 0;

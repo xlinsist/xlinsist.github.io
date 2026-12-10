@@ -8,7 +8,7 @@
 <header><div class="brand"><span class="brandmark" aria-hidden="true">✉</span>TABLE TOPICS POST</div><span class="edition">TABLE TOPICS CLUB</span></header>
 <main><section class="scene" id="scene"><svg class="street" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="street"></svg>
 <div class="intro"><h1>TABLE TOPICS POST</h1><h2>Impromptu speaking practice</h2><ol aria-label="How to practise"><li>Post a topic.</li><li>Open a letter.</li><li>Tell your story.</li></ol></div>
-<form class="box" id="form"><span class="cap"></span><span class="boxname">POST OFFICE</span><span class="slot"></span><div class="plaque"><label for="topic">Your topic</label><input id="topic" value="friendship" placeholder="friendship" autocomplete="off" spellcheck="false"><div class="controls"><button type="button" class="dice" id="dice" title="Random topic" aria-label="Random topic">⚄</button><button class="confirm" type="submit">Confirm →</button></div><div class="error" role="status" id="error"></div></div><span class="boxfoot" aria-hidden="true">✦</span></form></section>
+<form class="box" id="form" data-api="https://xlinsist-table-topics-post.excellentechidna33.chatgpt.site/api/topic"><span class="cap"></span><span class="boxname">POST OFFICE</span><span class="slot"></span><div class="plaque"><label for="topic">Your topic</label><input id="topic" value="friendship" placeholder="Enter any topic" maxlength="200" required autocomplete="off" spellcheck="false"><div class="controls"><button type="button" class="dice" id="dice" title="Roll a topic from the library" aria-label="Random topic">⚄</button><button class="confirm" type="submit">Confirm →</button></div><div class="error" role="status" id="error"></div></div><span class="boxfoot" aria-hidden="true">✦</span></form></section>
 
 <section class="section" hidden id="mail"><div class="heading"><div><div class="kicker" id="mailTopic">FRIENDSHIP</div><h2 tabindex="-1" id="mailtitle">Your letters</h2></div><div class="mail-nav"><span id="count"></span><button id="changeTopic" class="back">Change topic</button></div></div><details id="aceGuide"><summary>How to ACE a table topic</summary>
 <div class="prompt"><p>Take a breath and ask yourself, “What’s the one thing I want people to remember?” Pick a moment or an example that helps you make that point. Speak as if you’re talking to a friend. To shape your answer, choose one technique from each part of ACE.</p>
@@ -344,6 +344,9 @@ const catalog={
 const topics=Object.keys(catalog);
 const readByTopic=new Map(topics.map(topic=>[topic,new Set()]));
 let activeTopic='friendship';
+let activeLetters=catalog.friendship;
+let activeRead=readByTopic.get('friendship');
+let librarySelection='friendship';
 let current=0, started=null, ticker=null, previousButton=null;
 function returnView(){
   stopTimer();
@@ -360,7 +363,7 @@ function updateClock(){
   $('clock').textContent=[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
 function displayAnswer(){
-  const [,opening,middle,ending]=catalog[activeTopic][current];
+  const [,opening,middle,ending]=activeLetters[current];
   const parts=[[opening.startsWith('Imagine ')?'A · Imagine a scene':'A · Open with a story',opening],['C · Tell the story and draw a lesson',middle],['E · End with a broader insight',ending]];
   $('answer').replaceChildren();
   for(const [label,copy] of parts){
@@ -371,24 +374,24 @@ function displayAnswer(){
 }
 function openLetter(i,button){
   current=i;previousButton=button;
-  const seen=readByTopic.get(activeTopic);
+  const seen=activeRead;
   seen.add(i);
   button.classList.add('open','seen');
   button.setAttribute('aria-label',`Letter ${i+1}, read`);
   $('count').textContent=`${seen.size} of 10 read`;
   $('ref').textContent=activeTopic.toUpperCase()+' / '+String(i+1).padStart(2,'0');
-  $('question').textContent=catalog[activeTopic][i][0];
+  $('question').textContent=activeLetters[i][0];
   $('answer').hidden=true;$('sample').textContent='Show sample answer';$('sample').setAttribute('aria-expanded','false');
   $('status').textContent='';$('clock').hidden=true;
   $('practice').textContent='▷ Practice';
   $('reader').showModal();$('reader').scrollTop=0;
 }
 function renderLetters(){
-  const seen=readByTopic.get(activeTopic);
+  const seen=activeRead;
   $('mailTopic').textContent=activeTopic.toUpperCase();
   $('count').textContent=`${seen.size} of 10 read`;
   $('grid').replaceChildren();
-  catalog[activeTopic].forEach((_,i)=>{
+  activeLetters.forEach((_,i)=>{
     const button=document.createElement('button');
     button.className='letter';
     button.classList.toggle('seen',seen.has(i));
@@ -399,20 +402,46 @@ function renderLetters(){
   });
 }
 $('dice').onclick=()=>{
-  $('topic').value=topics[Math.floor(Math.random()*topics.length)];
+  librarySelection=topics[Math.floor(Math.random()*topics.length)];
+  $('topic').value=librarySelection;
   $('error').textContent='';
 };
-$('form').onsubmit=e=>{
+$('topic').oninput=()=>{
+  librarySelection=null;
+  $('error').textContent='';
+};
+$('form').onsubmit=async e=>{
   e.preventDefault();
-  const topic=$('topic').value.trim().toLowerCase() || 'friendship';
-  if(!topics.includes(topic)){
-    $('error').textContent='Choose a topic: '+topics.join(', ')+'.';$('topic').focus();return;
+  const input=$('topic'), submit=e.currentTarget.querySelector('.confirm');
+  const topic=input.value.trim();
+  if(submit.disabled)return;
+  if(!topic){$('error').textContent='Enter a topic or roll the dice.';input.focus();return;}
+  try{
+    if(topic===librarySelection){
+      activeLetters=catalog[topic];
+      activeRead=readByTopic.get(topic);
+    }else{
+      submit.disabled=input.disabled=$('dice').disabled=true;
+      $('error').textContent='Writing ten letters…';
+      const response=await fetch($('form').dataset.api,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({topic}),signal:AbortSignal.timeout(185000)
+      });
+      if(!response.ok)throw new Error(response.status===429?'The post office is busy. Please try again shortly.':'Generation is unavailable. Retry or roll the dice.');
+      const {letters}=await response.json();
+      if(!Array.isArray(letters)||letters.length!==10||!letters.every(row=>Array.isArray(row)&&row.length===4&&row.every(part=>typeof part==='string'&&part.trim())))throw new Error('The letters were incomplete. Please try again.');
+      activeLetters=letters;
+      activeRead=new Set();
+    }
+    activeTopic=topic;
+    renderLetters();
+    $('scene').hidden=true;$('error').textContent='';$('mail').hidden=false;
+    $('mailtitle').focus({preventScroll:true});$('mail').scrollIntoView({block:'start'});
+  }catch(err){
+    $('error').textContent=err.name==='TimeoutError'?'Generation timed out. Please retry.':err instanceof TypeError?'Could not reach the service. Retry or roll the dice.':err.message;
+  }finally{
+    submit.disabled=input.disabled=$('dice').disabled=false;
   }
-  activeTopic=topic;
-  renderLetters();
-  $('topic').value=topic; $('scene').hidden=true;
-  $('error').textContent='';$('mail').hidden=false;
-  $('mailtitle').focus({preventScroll:true});$('mail').scrollIntoView({block:'start'});
 };
 $('changeTopic').onclick=()=>{
   $('mail').hidden=true; $('scene').hidden=false; $('topic').focus();

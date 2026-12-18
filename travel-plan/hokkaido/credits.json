@@ -1,0 +1,98 @@
+{
+  "jr.webp": {
+    "place": "新千岁机场 · JR 车站入口",
+    "season": "室内，2025 年",
+    "author": "AlphaBetaGamma",
+    "license": "CC BY 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AShin-Chitose-Airport-Station-2025.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "cts.webp": {
+    "place": "新千岁机场 · 航站楼",
+    "season": "室内",
+    "author": "MIKI Yoshihito",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ANew_CHITOSE_Airport_terminal.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "sakaimachi.webp": {
+    "place": "小樽堺町通",
+    "season": "冬季",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ASakaimachi_street_Otaru_Hokkaido06n.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "snowfest.jpg": {
+    "place": "札幌雪祭 · 大通公园与电视塔",
+    "season": "冬季，2006 年 2 月",
+    "author": "Marc Rockwell-Pate, U.S. Navy",
+    "license": "Public domain",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AUS_Navy_060209-N-7526R-205_Illuminated_trees_and_ice_sculptures_line_the_streets_leading_up_to_Sapporo%27s_TV_Tower_during_the_Sapporo_Ice_Festival.jpg",
+    "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Navy"
+  },
+  "susukino.webp": {
+    "place": "札幌雪祭 · 薄野青龙冰雕",
+    "season": "冬季",
+    "author": "Ominae",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ABlue_Dragon_Ice_Sculpture.JPG",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "canal.webp": {
+    "place": "小樽运河 · 雪灯之路",
+    "season": "2013 年冬季",
+    "author": "t-konno",
+    "source_url": "https://commons.wikimedia.org/wiki/File:小樽雪あかりの路2013（Otaru_Snow_Light_Path_2013）_-_panoramio_(1).jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "shinjuku.webp": {
+    "place": "东京 · 新宿街头夜景",
+    "season": "暖季，具体月份不详",
+    "author": "Franck Michel",
+    "license": "CC BY 2.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3AShinjuku_nights_-_Flickr_-_Franck_Michel.jpg",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "haneda.webp": {
+    "place": "东京羽田机场 · T3 到达大厅",
+    "season": "室内",
+    "author": "MaedaAkihiko",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File%3ATokyo-International-Airport_T3_Arrival-lobby.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "fuji.jpg": {
+    "place": "河口湖畔远眺富士山",
+    "season": "3 月清晨",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Lake_Kawaguchi_s2.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "oishi.jpg": {
+    "place": "大石公园远眺富士山",
+    "season": "秋色，月份未详",
+    "author": "Alpsdake",
+    "license": "CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Oishi_Park.jpg",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "jingu.jpg": {
+    "place": "札幌 · 北海道神宫林间溪流",
+    "season": "冬季",
+    "author": "bryan...",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hokkaido_Jingu,_stream_during_the_winter_with_heavy_snow.jpg"
+  },
+  "shrine.jpg": {
+    "place": "札幌 · 北海道神宫",
+    "season": "非雪季，具体月份不详",
+    "author": "Daigaku2051",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hokkaido_Jingu.JPG"
+  }
+}

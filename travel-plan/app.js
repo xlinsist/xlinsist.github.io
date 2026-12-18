@@ -24,7 +24,7 @@ function renderItinerary(destination) {
   const costRows = plan.days.map((day,index) => {
     const subtotal = Object.keys(costTypes).reduce((a,key) => a + day[key], 0);
     return `<section class="cost-day"><h4>第 ${index+1} 天 · ${escape(day.title)}</h4>
-      <dl>${day.flight ? `<dt>国际机票</dt><dd>${money(day.flight)}</dd>` : ''}
+      <dl>${day.flight ? `<dt>${day.domestic ? '日本国内机票' : '国际机票'}</dt><dd>${money(day.flight)}</dd>` : ''}
       <dt>当日地面交通</dt><dd>${money(day.fare)}</dd>
       <dt>过夜 · ${escape(day.stay)}</dt><dd>${money(day.room)}</dd>
       <dt>餐饮 · ${escape(day.meal)}</dt><dd>${money(day.food)}</dd>
@@ -34,9 +34,9 @@ function renderItinerary(destination) {
   }).join('');
   return `<h3>建议 ${plan.days.length} 天 · ${nights} 晚酒店</h3><p>${escape(plan.reason)}</p><p>${escape(destination.factor)}</p>
     <h3>两人花多少</h3><div class="price">约 ${money(total)}</div>
-    <p>人民币双人规划估算，含一间双人房。春节实际机票、房价与门票待查，日期和班次确定后可替换估值。去程和返程机票按往返价分摊。</p>
+    <p>人民币双人规划估算，含一间双人房。春节实际机票、房价与门票待查，日期和班次确定后可替换估值。${escape(plan.flightNote || '去程和返程机票按往返价分摊。')}</p>
     <dl class="trip-costs">${Object.entries(costTypes).map(([key,label]) => `<dt>${label}</dt><dd>${money(sums[key])}</dd>`).join('')}
-    <dt>签证及保险预留（全程一次）</dt><dd>${money(plan.reserve)}</dd></dl>
+    <dt>${escape(plan.reserveLabel || '签证及保险预留（全程一次）')}</dt><dd>${money(plan.reserve)}</dd></dl>
     <p>合计含逐日基础项目与办证保险预留。可选自费项目、购物另计。团费含车的项目统一计入游玩。${destination.id === 'north-island' ? '自驾日的交通含租车、基础保险及油费预留。' : ''}</p>
     <details><summary>按天查看费用明细</summary>${costRows}</details>
     <h3>逐日行程表</h3>${plan.days.map((day, index) => `
@@ -44,9 +44,14 @@ function renderItinerary(destination) {
       <p>${escape(day.transport)}。</p>
       ${day.highlight ? `<p>${escape(day.highlight)}</p>` : ''}</section>`).join('')}`;
 }
+const guideLinks = {
+  baikal: '查看广州出发的贝加尔湖七日攻略',
+  hokkaido: '查看香港出发的北海道七日攻略',
+};
 function openPlace(d) {
+  const guide = guideLinks[d.id] ? `<p><a href="./${d.id}/">${guideLinks[d.id]} →</a></p>` : '';
   $('#content').innerHTML =
-    `<img class="cover" alt="${escape(photos[d.id].caption)}" src="./assets/${d.id}.webp"><div class="body"><small>${d.country} · ${d.theme}</small><h2 id="placeTitle">${d.name}</h2><p>${d.intro}</p>${d.id === 'baikal' ? '<p><a href="./baikal/">查看广州出发的贝加尔湖七日攻略 →</a></p>' : ''}<ul>${d.activities.map((a) => '<li>' + a + '</li>').join('')}</ul>${d.note.trim() ? '<p class="note">' + escape(d.note) + '</p>' : ''}${renderItinerary(d)}</div>`;
+    `<img class="cover" alt="${escape(photos[d.id].caption)}" src="./assets/${d.id}.webp"><div class="body"><small>${d.country} · ${d.theme}</small><h2 id="placeTitle">${d.name}</h2><p>${d.intro}</p>${guide}<ul>${d.activities.map((a) => '<li>' + a + '</li>').join('')}</ul>${d.note.trim() ? '<p class="note">' + escape(d.note) + '</p>' : ''}${renderItinerary(d)}</div>`;
   detail.setAttribute('aria-labelledby', 'placeTitle');
   detail.showModal();
   detail.scrollTop = 0;
